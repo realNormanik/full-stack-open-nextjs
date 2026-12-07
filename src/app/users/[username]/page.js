@@ -38,7 +38,7 @@ async function UserDetails({ params }) {
       </div>
 
       <section>
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
           <h2>Blogs</h2>
           <span className="chip">{blogs.length}</span>
         </div>
@@ -75,9 +75,18 @@ export default function UserPage({ params }) {
     <div>
       <Link
         href="/users"
-        className="mb-4 inline-flex rounded-full px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-soft hover:text-foreground"
+        className="mb-4 inline-flex rounded-full px-3 py-1.5 text-sm font-medium text-muted transition items-center gap-1 hover:bg-soft hover:text-foreground"
       >
-        ← All users
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 640 640"
+          fill="currentColor"
+          width="16"
+          height="16"
+        >
+          <path d="M41.4 297.4C28.9 309.9 28.9 330.2 41.4 342.7L169.4 470.7C181.9 483.2 202.2 483.2 214.7 470.7C227.2 458.2 227.2 437.9 214.7 425.4L141.3 352L576 352C593.7 352 608 337.7 608 320C608 302.3 593.7 288 576 288L141.3 288L214.7 214.6C227.2 202.1 227.2 181.8 214.7 169.3C202.2 156.8 181.9 156.8 169.4 169.3L41.4 297.3z" />
+        </svg>
+        All users
       </Link>
       <Suspense fallback={<p className="text-muted">Loading...</p>}>
         <UserDetails params={params} />
