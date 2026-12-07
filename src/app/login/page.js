@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+
 import { login } from "./actions";
 import { useNotification } from "../components/NotificationContext";
 
@@ -17,7 +18,7 @@ export default function LoginPage() {
       showNotification("Logged in");
       router.push("/");
       router.refresh();
-    }
+    };
   }, [state, showNotification, router]);
 
   return (
@@ -47,4 +48,4 @@ export default function LoginPage() {
       </form>
     </div>
   );
-}
+};

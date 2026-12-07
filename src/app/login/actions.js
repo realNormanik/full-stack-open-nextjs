@@ -1,6 +1,7 @@
 "use server";
 
 import { AuthError } from "next-auth";
+
 import { signIn } from "@/auth";
 
 const INVALID = { error: "Invalid username or password", success: false };
@@ -15,14 +16,14 @@ export async function login(previousState, formData) {
 
     if (typeof result === "string" && result.includes("error=")) {
       return INVALID;
-    }
+    };
   } catch (error) {
     if (error instanceof AuthError) {
       return INVALID;
-    }
+    };
 
     throw error;
-  }
+  };
 
   return { error: "", success: true };
-}
+};

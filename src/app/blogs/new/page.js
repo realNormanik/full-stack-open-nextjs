@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+
 import { createBlog } from "./actions";
 import { useNotification } from "../../components/NotificationContext";
 
@@ -16,7 +17,7 @@ export default function NewBlogPage() {
     if (state.success) {
       showNotification("Blog created");
       router.push("/blogs");
-    }
+    };
   }, [state, showNotification, router]);
 
   return (
@@ -54,4 +55,4 @@ export default function NewBlogPage() {
       </form>
     </div>
   );
-}
+};

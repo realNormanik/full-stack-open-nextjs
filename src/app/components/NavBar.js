@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
+
 import { auth } from "@/auth";
 import { logout } from "./actions";
 
-const linkClass =
-  "rounded-full px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-soft hover:text-foreground cursor-pointer";
+const linkClass = "rounded-full px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-soft hover:text-foreground cursor-pointer";
 
 async function AuthLinks() {
   await connection();
@@ -19,25 +19,25 @@ async function AuthLinks() {
           me
         </Link>
         <form action={logout}>
-          <button type="submit" className={linkClass}>
+          <button type="submit" className="nav-cta-ink">
             logout
           </button>
         </form>
       </>
     );
-  }
+  };
 
   return (
     <>
-      <Link href="/login" className={linkClass}>
-        login
-      </Link>
-      <Link href="/register" className={linkClass}>
+      <Link href="/register" className="nav-cta-outline">
         register
+      </Link>
+      <Link href="/login" className="nav-cta">
+        login
       </Link>
     </>
   );
-}
+};
 
 export default function NavBar() {
   return (
@@ -52,7 +52,7 @@ export default function NavBar() {
         <Link href="/users" className={linkClass}>
           users
         </Link>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-2">
           <Suspense fallback={null}>
             <AuthLinks />
           </Suspense>
@@ -60,4 +60,4 @@ export default function NavBar() {
       </div>
     </nav>
   );
-}
+};

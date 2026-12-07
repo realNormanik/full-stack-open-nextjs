@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { getBlogs } from "@/lib/blogs";
+
+import { getBlogs } from "lib/blogs";
 
 async function FilteredBlogs({ searchParams }) {
   const { filter = "" } = await searchParams;
@@ -33,7 +34,7 @@ async function FilteredBlogs({ searchParams }) {
       </ul>
     </div>
   );
-}
+};
 
 export default function BlogsPage({ searchParams }) {
   return (
@@ -50,4 +51,4 @@ export default function BlogsPage({ searchParams }) {
       </Suspense>
     </div>
   );
-}
+};

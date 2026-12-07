@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+
 import { registerUser } from "./actions";
 
 const initialState = { errors: {} };
@@ -13,7 +14,7 @@ function FieldError({ id, message }) {
       {message}
     </p>
   );
-}
+};
 
 export default function RegisterPage() {
   const [state, formAction] = useActionState(registerUser, initialState);
@@ -60,4 +61,4 @@ export default function RegisterPage() {
       </form>
     </div>
   );
-}
+};

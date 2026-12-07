@@ -1,6 +1,8 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getUserWithBlogs } from "@/lib/users";
+
+import { getUserWithBlogs } from "lib/users";
 
 async function UserDetails({ params }) {
   const { username } = await params;
@@ -8,29 +10,78 @@ async function UserDetails({ params }) {
 
   if (!user) {
     notFound();
-  }
+  };
+
+  const blogs = [...user.blogs].sort((a, b) => b.likes - a.likes);
+  const totalLikes = blogs.reduce((sum, blog) => sum + blog.likes, 0);
 
   return (
-    <>
-      <h1>{user.name}</h1>
-      <h2>Blogs</h2>
-      <ul>
-        {user.blogs.map((blog) => (
-          <li key={blog.id}>
-            {blog.title} by {blog.author} ({blog.likes} likes)
-          </li>
-        ))}
-      </ul>
-    </>
+    <div className="grid gap-6">
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="card flex items-center gap-5 sm:col-span-2">
+          <span
+            aria-hidden="true"
+            className="flex size-16 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-3xl font-bold text-brand-ink"
+          >
+            {user.name.trim().charAt(0).toUpperCase()}
+          </span>
+          <div className="min-w-0">
+            <h1 className="truncate">{user.name}</h1>
+            <p className="truncate text-sm text-muted">@{user.username}</p>
+          </div>
+        </div>
+
+        <div className="card-brand flex flex-col justify-between gap-2">
+          <p className="text-sm opacity-80">Total likes</p>
+          <p className="font-display text-5xl font-bold">{totalLikes}</p>
+        </div>
+      </div>
+
+      <section>
+        <div className="flex items-center justify-between gap-4">
+          <h2>Blogs</h2>
+          <span className="chip">{blogs.length}</span>
+        </div>
+
+        {blogs.length === 0 ? (
+          <div className="card-soft mt-4 text-center">
+            <p className="text-muted">This user has not added any blogs yet.</p>
+          </div>
+        ) : (
+          <ul className="mt-4 grid gap-4">
+            {blogs.map((blog) => (
+              <li key={blog.id} className="card flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <Link
+                    href={`/blogs/${blog.id}`}
+                    className="font-display text-xl font-semibold hover:text-brand-ink"
+                  >
+                    {blog.title}
+                  </Link>
+                  <p className="mt-1 text-sm text-muted">by {blog.author}</p>
+                </div>
+                <span className="chip">{blog.likes} likes</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
   );
-}
+};
 
 export default function UserPage({ params }) {
   return (
     <div>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Link
+        href="/users"
+        className="mb-4 inline-flex rounded-full px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-soft hover:text-foreground"
+      >
+        ← All users
+      </Link>
+      <Suspense fallback={<p className="text-muted">Loading...</p>}>
         <UserDetails params={params} />
       </Suspense>
     </div>
   );
-}
+};

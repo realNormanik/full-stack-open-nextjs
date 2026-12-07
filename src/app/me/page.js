@@ -2,9 +2,10 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
+
 import { auth } from "@/auth";
-import { getUserById } from "@/lib/users";
-import { getReadingListBlogs } from "@/lib/readingList";
+import { getUserById } from "lib/users";
+import { getReadingListBlogs } from "lib/readingList";
 import { markBlogAsRead } from "../blogs/[id]/actions";
 import { generateToken } from "./actions";
 
@@ -17,7 +18,7 @@ function BlogLink({ blog }) {
       <span className="text-sm text-muted"> by {blog.author}</span>
     </>
   );
-}
+};
 
 async function MyDetails() {
   await connection();
@@ -26,14 +27,14 @@ async function MyDetails() {
 
   if (!session) {
     redirect("/login");
-  }
+  };
 
   const userId = Number(session.user.id);
   const user = await getUserById(userId);
 
   if (!user) {
     redirect("/login");
-  }
+  };
 
   const readingList = await getReadingListBlogs(userId);
   const unread = readingList.filter((blog) => !blog.read);
@@ -131,7 +132,7 @@ async function MyDetails() {
       </div>
     </div>
   );
-}
+};
 
 export default function MePage() {
   return (
@@ -142,4 +143,4 @@ export default function MePage() {
       </Suspense>
     </div>
   );
-}
+};

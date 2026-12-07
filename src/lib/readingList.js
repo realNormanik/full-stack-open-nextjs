@@ -1,10 +1,11 @@
 import { and, eq } from "drizzle-orm";
+
 import { db } from "@/db";
 import { blogs, readingList } from "@/db/schema";
 
 export async function addToReadingList(userId, blogId) {
   await db.insert(readingList).values({ userId, blogId }).onConflictDoNothing();
-}
+};
 
 export async function getReadingListEntry(userId, blogId) {
   const [entry] = await db
@@ -13,7 +14,7 @@ export async function getReadingListEntry(userId, blogId) {
     .where(and(eq(readingList.userId, userId), eq(readingList.blogId, blogId)));
 
   return entry;
-}
+};
 
 export async function markAsRead(userId, blogId) {
   await db
@@ -23,7 +24,7 @@ export async function markAsRead(userId, blogId) {
       target: [readingList.userId, readingList.blogId],
       set: { read: true },
     });
-}
+};
 
 export async function getReadingListBlogs(userId) {
   return db
@@ -36,4 +37,4 @@ export async function getReadingListBlogs(userId) {
     .from(readingList)
     .innerJoin(blogs, eq(readingList.blogId, blogs.id))
     .where(eq(readingList.userId, userId));
-}
+};

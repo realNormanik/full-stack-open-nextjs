@@ -27,6 +27,6 @@ export function NotificationProvider({ children }) {
       {children}
     </NotificationContext>
   );
-}
+};
 
 export const useNotification = () => useContext(NotificationContext);

@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
+
 import { auth } from "@/auth";
-import { getBlog } from "@/lib/blogs";
-import { getReadingListEntry } from "@/lib/readingList";
+import { getBlog } from "lib/blogs";
+import { getReadingListEntry } from "lib/readingList";
 import { likeBlog, addBlogToReadingList, markBlogAsRead } from "./actions";
 
 async function BlogDetails({ params }) {
@@ -14,7 +15,7 @@ async function BlogDetails({ params }) {
 
   if (!blog) {
     notFound();
-  }
+  };
 
   const session = await auth();
   const userId = session ? Number(session.user.id) : null;
@@ -36,6 +37,17 @@ async function BlogDetails({ params }) {
           <a href={blog.url} className="break-all text-brand-ink underline-offset-4 hover:underline">
             {blog.url}
           </a>
+
+          {userId !== null && !entry?.read && (
+            <form action={markBlogAsRead}>
+              <input type="hidden" name="id" value={blog.id} />
+              <button type="submit" className="create mt-4">
+                Mark as read
+              </button>
+            </form>
+          )}
+
+          {entry?.read && <p className="mt-4 text-sm text-muted">You have read this blog.</p>}
         </div>
 
         <div className="card-brand flex flex-col justify-between gap-4">
@@ -62,21 +74,10 @@ async function BlogDetails({ params }) {
             </button>
           </form>
         )}
-
-        {userId !== null && !entry?.read && (
-          <form action={markBlogAsRead}>
-            <input type="hidden" name="id" value={blog.id} />
-            <button type="submit" className="create">
-              Mark as read
-            </button>
-          </form>
-        )}
-
-        {entry?.read && <p className="text-sm text-muted">You have read this blog.</p>}
       </div>
     </div>
   );
-}
+};
 
 export default function BlogPage({ params }) {
   return (
@@ -86,4 +87,4 @@ export default function BlogPage({ params }) {
       </Suspense>
     </div>
   );
-}
+};

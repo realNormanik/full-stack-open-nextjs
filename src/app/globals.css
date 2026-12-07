@@ -87,8 +87,24 @@
   @apply inline-flex cursor-pointer items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand transition hover:opacity-90 disabled:opacity-50;
 }
 
+@utility nav-cta {
+  @apply inline-flex cursor-pointer items-center justify-center rounded-full bg-brand px-5 py-2 text-sm font-bold text-on-brand shadow-md shadow-brand/30 ring-1 ring-brand-ink/20 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+}
+
+@utility nav-cta-ink {
+  @apply inline-flex cursor-pointer items-center justify-center rounded-full bg-foreground px-5 py-2 text-sm font-bold text-background shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground;
+}
+
+@utility nav-cta-outline {
+  @apply inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-brand px-5 py-2 text-sm font-bold text-brand-ink transition hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+}
+
 @utility vote {
   @apply inline-flex cursor-pointer items-center justify-center rounded-full bg-brand-soft px-4 py-2 text-sm font-semibold text-brand-ink transition hover:opacity-90;
+}
+
+@utility u1 {
+  @apply flex flex-col items-center;
 }
 
 .markdown h1 {

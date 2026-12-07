@@ -2,9 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+
 import { auth } from "@/auth";
-import { getBlog, incrementLikes } from "@/lib/blogs";
-import { addToReadingList, markAsRead } from "@/lib/readingList";
+import { getBlog, incrementLikes } from "lib/blogs";
+import { addToReadingList, markAsRead } from "lib/readingList";
 
 export async function likeBlog(formData) {
   const id = formData.get("id")?.toString();
@@ -13,14 +14,14 @@ export async function likeBlog(formData) {
 
   revalidatePath(`/blogs/${id}`);
   revalidatePath("/blogs");
-}
+};
 
 export async function addBlogToReadingList(formData) {
   const session = await auth();
 
   if (!session) {
     redirect("/login");
-  }
+  };
 
   const blogId = Number(formData.get("id"));
   const userId = Number(session.user.id);
@@ -29,19 +30,19 @@ export async function addBlogToReadingList(formData) {
 
   if (!blog || blog.userId === userId) {
     return;
-  }
+  };
 
   await addToReadingList(userId, blogId);
 
   revalidatePath(`/blogs/${blogId}`);
-}
+};
 
 export async function markBlogAsRead(formData) {
   const session = await auth();
 
   if (!session) {
     redirect("/login");
-  }
+  };
 
   const blogId = Number(formData.get("id"));
 
@@ -49,4 +50,4 @@ export async function markBlogAsRead(formData) {
 
   revalidatePath(`/blogs/${blogId}`);
   revalidatePath("/me");
-}
+};
